@@ -29,7 +29,9 @@ class UserForm
                     ->label('Peran')
                     ->options(UserRole::class)
                     ->default(UserRole::Viewer)
-                    ->required(),
+                    ->required()
+                    ->disabled(fn (?User $record): bool => $record !== null && $record->id === auth()->id())
+                    ->dehydrated(),
                 TextInput::make('telegram_chat_id')
                     ->label('Telegram Chat ID')
                     ->nullable()

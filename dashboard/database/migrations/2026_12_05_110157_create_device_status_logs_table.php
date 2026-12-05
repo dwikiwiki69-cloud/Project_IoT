@@ -15,6 +15,7 @@ return new class extends Migration
             $table->dateTime('changed_at');
 
             $table->index(['device_id', 'changed_at']);
+            $table->index('changed_at');
         });
     }
 

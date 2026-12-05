@@ -30,6 +30,7 @@ return new class extends Migration
             $table->unsignedInteger('samples_count')->default(0);
 
             $table->unique(['device_id', 'hour_start']);
+            $table->index('hour_start');
         });
     }
 

@@ -26,6 +26,7 @@ return new class extends Migration
             $table->dateTime('received_at');
 
             $table->index(['device_id', 'recorded_at']);
+            $table->index('recorded_at');
         });
     }
 
